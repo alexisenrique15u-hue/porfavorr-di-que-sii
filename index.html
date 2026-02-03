@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>💘 San Valentín 💘</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      max-width: 360px;
+      position: relative;
+      z-index: 2;
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff4d88;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: relative;
+    }
+
+    /* 🐱 Gatitos en las esquinas */
+    .cats-corners {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cat {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 22px;
+      position: absolute;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+      animation: floatCat 4s ease-in-out infinite;
+    }
+
+    .tl { top: 20px; left: 20px; }
+    .tr { top: 20px; right: 20px; }
+    .bl { bottom: 20px; left: 20px; }
+    .br { bottom: 20px; right: 20px; }
+
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* 💖 Corazones */
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: float 4s linear forwards;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-300px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎶 Música -->
+  <audio id="music" preload="auto">
+    <source src="https://cdn.pixabay.com/audio/2023/02/13/audio_4f3c96d7e5.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 🐱 Gatitos -->
+  <div class="cats-corners">
+    <img class="cat tl" src="https://cataas.com/cat/cute?1">
+    <img class="cat tr" src="https://cataas.com/cat/cute?2">
+    <img class="cat bl" src="https://cataas.com/cat/cute?3">
+    <img class="cat br" src="https://cataas.com/cat/cute?4">
+  </div>
+
+  <div class="container" id="content">
+    <h1>¿Quieres ser mi San Valentín? 💘</h1>
+    <button id="yes" onclick="yesClick()">Sí 💖</button>
+    <button id="no" onclick="noClick()">No 😢</button>
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    function yesClick() {
+      const music = document.getElementById("music");
+      music.volume = 0.6;
+      music.play().catch(() => {});
+
+      document.getElementById("content").innerHTML = `
+        <h1>💖 Sabía que dirías que sí 💖</h1>
+        <p>Eres lo mejor que me pasó 😻</p>
+      `;
+
+      const interval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 150);
+
+      setTimeout(() => clearInterval(interval), 4000);
+    }
+
+    function noClick() {
+      noCount++;
+      const noBtn = document.getElementById("no");
+
+      if (noCount === 1) {
+        noBtn.innerText = "¿Segura? 🥺";
+      } 
+      else if (noCount === 2) {
+        noBtn.innerText = "Piénsalo bien 😿";
+      } 
+      else {
+        noBtn.style.position = "absolute";
+        noBtn.style.left = Math.random() * 80 + "vw";
+        noBtn.style.top = Math.random() * 80 + "vh";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
